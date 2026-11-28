@@ -104,14 +104,47 @@ function App() {
   );
 
   // Confirmación de pedido de demostración
-  const confirmOrder = (customerData) => {
-    alert(
-      `¡Gracias por tu compra, ${customerData.name}!\n\n` +
-      `Tu pedido de demostración ha sido confirmado.\n` +
-      `Total: ${formatPrice(subtotal)}\n\n` +
-      `Este proyecto todavía no procesa pagos reales.`
-    );
+  
+const confirmOrder = async (customerData) => {
+  const orderData = {
+    customer: {
+      name: customerData.name,
+      email: customerData.email,
+      phone: customerData.phone
+    },
+    shipping: {
+      department: customerData.department,
+      municipality: customerData.municipality,
+      address: customerData.address
+    },
+    payment: customerData.payment,
+    items: cart.map(item => ({
+      id: item.id,
+      quantity: item.quantity
+    }))
   };
+
+  const response = await fetch(`${API_URL}/api/orders`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(orderData)
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || 'No se pudo registrar el pedido');
+  }
+
+  // Vaciar carrito solamente si el pedido se registró
+  setCart([]);
+  setCartOpen(false);
+
+  return data.order;
+};
+
 
   return (
     <BrowserRouter>

@@ -6,6 +6,9 @@ import './Checkout.css';
 function Checkout({ cart, subtotal, onConfirm }) {
   const navigate = useNavigate();
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -23,7 +26,7 @@ function Checkout({ cart, subtotal, onConfirm }) {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (cart.length === 0) {
@@ -32,7 +35,26 @@ function Checkout({ cart, subtotal, onConfirm }) {
       return;
     }
 
-    onConfirm(form);
+    setIsSubmitting(true);
+    setError('');
+
+    try {
+      const order = await onConfirm(form);
+
+      alert(
+        `¡Gracias por tu compra, ${form.name}!\n\n` +
+        `Tu pedido ha sido registrado correctamente.\n` +
+        `Número de pedido: ${order.order_id}\n` +
+        `Total: Q${Number(order.total).toLocaleString('es-GT')}\n\n` +
+        `Estado: ${order.status}`
+      );
+
+      navigate('/');
+    } catch (err) {
+      setError(err.message || 'Ocurrió un error al registrar tu pedido.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (cart.length === 0) {
@@ -47,7 +69,7 @@ function Checkout({ cart, subtotal, onConfirm }) {
   }
 
   const formatPrice = price =>
-    `Q${price.toLocaleString('es-GT')}`;
+    `Q${Number(price).toLocaleString('es-GT')}`;
 
   return (
     <main className="checkout-page">
@@ -136,11 +158,20 @@ function Checkout({ cart, subtotal, onConfirm }) {
             <option>Pago contra entrega</option>
           </select>
 
+          {error && (
+            <p className="checkout-error" role="alert">
+              {error}
+            </p>
+          )}
+
           <button
             className="confirm-order-button"
             type="submit"
+            disabled={isSubmitting}
           >
-            Confirmar pedido
+            {isSubmitting
+              ? 'Registrando pedido...'
+              : 'Confirmar pedido'}
           </button>
         </form>
 
@@ -153,6 +184,7 @@ function Checkout({ cart, subtotal, onConfirm }) {
                 <strong>{item.name}</strong>
                 <small>Cantidad: {item.quantity}</small>
               </div>
+
               <span>
                 {formatPrice(item.price * item.quantity)}
               </span>
