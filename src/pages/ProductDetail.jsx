@@ -1,10 +1,9 @@
 
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { products } from '../data/products';
 import './ProductDetail.css';
 
-function ProductDetail({ addToCart }) {
+function ProductDetail({ products, addToCart }) {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -104,7 +103,7 @@ function ProductDetail({ addToCart }) {
         <h2>Especificaciones del producto</h2>
 
         <div className="spec-list">
-          {Object.entries(product.specifications).map(
+          {Object.entries(product.specifications || {}).map(
             ([key, value]) => (
               <div className="spec-row" key={key}>
                 <strong>{key}</strong>

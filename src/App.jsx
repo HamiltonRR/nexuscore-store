@@ -1,10 +1,12 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import { products } from './data/products';
+import { products as localProducts } from './data/products';
 import ProductDetail from './pages/ProductDetail';
 import Checkout from './pages/Checkout';
 import './App.css';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 const categories = [
   'Todos',
@@ -20,10 +22,33 @@ function formatPrice(price) {
 }
 
 function App() {
+  const [products, setProducts] = useState(localProducts);
   const [category, setCategory] = useState('Todos');
   const [search, setSearch] = useState('');
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+
+  // Obtener productos desde el backend
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/products`);
+
+        if (!response.ok) {
+          throw new Error('No se pudieron cargar los productos');
+        }
+
+        const data = await response.json();
+        setProducts(data);
+        console.log('Productos cargados desde Supabase:', data);
+      } catch (error) {
+        console.error('Error al conectar con el backend:', error);
+        console.log('Se utilizarán los productos locales como respaldo.');
+      }
+    };
+
+    fetchProducts();
+  }, []);
 
   const filteredProducts = products.filter(product =>
     (category === 'Todos' || product.category === category) &&
@@ -241,7 +266,12 @@ function App() {
           {/* Detalle de producto */}
           <Route
             path="/producto/:id"
-            element={<ProductDetail addToCart={addToCart} />}
+            element={
+              <ProductDetail
+                products={products}
+                addToCart={addToCart}
+              />
+            }
           />
 
           {/* Finalización de compra */}
