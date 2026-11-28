@@ -1,0 +1,137 @@
+
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #101827;
+  font-family: inherit;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 42px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.admin-login-logo {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border-radius: 12px;
+  background: #13a994;
+  color: #101827;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.admin-login-card h1 {
+  margin: 0;
+  text-align: center;
+  color: #172033;
+  font-size: 25px;
+}
+
+.admin-login-subtitle {
+  margin: 8px 0 32px;
+  text-align: center;
+  color: #8791a0;
+  font-size: 14px;
+}
+
+.admin-login-field {
+  margin-bottom: 20px;
+}
+
+.admin-login-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #172033;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-login-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #e1e6ed;
+  border-radius: 7px;
+  outline: none;
+  color: #172033;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.admin-login-field input:focus {
+  border-color: #13a994;
+  box-shadow: 0 0 0 3px rgba(19, 169, 148, 0.1);
+}
+
+.admin-login-error {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #fff0f0;
+  color: #c03939;
+  font-size: 13px;
+}
+
+.admin-login-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  background: #13a994;
+  color: #101827;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.admin-login-button:hover {
+  background: #0f947f;
+}
+
+.admin-login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-login-back {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #e1e6ed;
+  border-radius: 7px;
+  background: white;
+  color: #172033;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-login-back:hover {
+  background: #f5f7fa;
+}
+
+.admin-login-footer {
+  display: block;
+  margin-top: 28px;
+  text-align: center;
+  color: #a0a8b4;
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .admin-login-card {
+    padding: 30px 22px;
+  }
+}

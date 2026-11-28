@@ -1,0 +1,270 @@
+
+.admin-loading,
+.admin-dashboard-error {
+  padding: 35px;
+  border-radius: 10px;
+  background: white;
+  color: #687487;
+  text-align: center;
+}
+
+.admin-dashboard-error {
+  color: #c03939;
+}
+
+.admin-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.admin-page-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  color: #172033;
+}
+
+.admin-page-heading p,
+.admin-section-heading p {
+  margin: 7px 0 0;
+  color: #8791a0;
+  font-size: 13px;
+}
+
+.admin-date {
+  color: #687487;
+  font-size: 12px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.admin-stat-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e9edf2;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(20, 35, 55, 0.025);
+}
+
+.admin-stat-icon {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 17px;
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.admin-stat-icon.teal {
+  background: #e2f7f3;
+  color: #13a994;
+}
+
+.admin-stat-icon.orange {
+  background: #fff1df;
+  color: #df922b;
+}
+
+.admin-stat-icon.blue {
+  background: #e8f0ff;
+  color: #477bd0;
+}
+
+.admin-stat-icon.purple {
+  background: #f1eaff;
+  color: #8761c5;
+}
+
+.admin-stat-card > span {
+  display: block;
+  color: #758092;
+  font-size: 12px;
+}
+
+.admin-stat-card > strong {
+  display: block;
+  margin: 9px 0 6px;
+  color: #172033;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.admin-stat-card > small {
+  color: #9aa3af;
+  font-size: 10px;
+}
+
+.admin-dashboard-section {
+  margin-bottom: 25px;
+  padding: 24px;
+  border: 1px solid #e9edf2;
+  border-radius: 10px;
+  background: white;
+}
+
+.admin-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.admin-section-heading h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 16px;
+}
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e9edf2;
+  color: #8791a0;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #f0f2f5;
+  color: #4d596b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table td:first-child {
+  color: #172033;
+  font-weight: 700;
+}
+
+.admin-order-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #fff1df;
+  color: #b9771c;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.admin-order-status.confirmado {
+  background: #e5f0ff;
+  color: #3471bd;
+}
+
+.admin-order-status.enviado {
+  background: #eee9ff;
+  color: #7656bb;
+}
+
+.admin-order-status.entregado {
+  background: #e2f7f0;
+  color: #16876f;
+}
+
+.admin-order-status.cancelado {
+  background: #ffe8e8;
+  color: #c03939;
+}
+
+.admin-empty-state {
+  padding: 28px;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #8791a0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.admin-low-stock-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-low-stock-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 5px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.admin-low-stock-item:last-child {
+  border-bottom: none;
+}
+
+.admin-low-stock-item strong,
+.admin-low-stock-item div span {
+  display: block;
+}
+
+.admin-low-stock-item strong {
+  color: #172033;
+  font-size: 13px;
+}
+
+.admin-low-stock-item div span {
+  margin-top: 5px;
+  color: #9aa3af;
+  font-size: 10px;
+}
+
+.admin-stock-warning {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #fff1df;
+  color: #b9771c;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dashboard-section {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,358 @@
+
+.admin-products-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.admin-products-heading h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.admin-products-heading p {
+  margin: 7px 0 0;
+  color: #8791a0;
+  font-size: 13px;
+}
+
+.admin-primary-button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #13a994;
+  color: #101827;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-primary-button:hover {
+  background: #0f947f;
+}
+
+.admin-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-secondary-button {
+  padding: 12px 18px;
+  border: 1px solid #e1e6ed;
+  border-radius: 7px;
+  background: white;
+  color: #536074;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-products-message,
+.admin-products-error {
+  margin-bottom: 18px;
+  padding: 13px 16px;
+  border-radius: 7px;
+  background: #e2f7f0;
+  color: #16876f;
+  font-size: 12px;
+}
+
+.admin-products-error {
+  background: #fff0f0;
+  color: #c03939;
+}
+
+.admin-products-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-products-toolbar input,
+.admin-products-toolbar select {
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #e1e6ed;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  color: #172033;
+  font-size: 12px;
+}
+
+.admin-products-toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-products-toolbar input:focus,
+.admin-products-toolbar select:focus {
+  border-color: #13a994;
+}
+
+.admin-products-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e9edf2;
+  border-radius: 10px;
+  background: white;
+}
+
+.admin-products-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-products-table th {
+  padding: 15px 13px;
+  border-bottom: 1px solid #e9edf2;
+  background: #fafbfd;
+  color: #8791a0;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-products-table td {
+  padding: 13px;
+  border-bottom: 1px solid #f0f2f5;
+  color: #536074;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.admin-products-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 190px;
+}
+
+.admin-product-cell img {
+  width: 43px;
+  height: 43px;
+  border-radius: 6px;
+  background: #f1f3f6;
+  object-fit: cover;
+}
+
+.admin-product-cell strong,
+.admin-product-cell small {
+  display: block;
+}
+
+.admin-product-cell strong {
+  max-width: 180px;
+  overflow: hidden;
+  color: #172033;
+  text-overflow: ellipsis;
+}
+
+.admin-product-cell small {
+  margin-top: 5px;
+  color: #9aa3af;
+  font-size: 10px;
+}
+
+.admin-product-low-stock {
+  color: #d18425;
+  font-weight: 800;
+}
+
+.admin-product-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.admin-product-status.active {
+  background: #e2f7f0;
+  color: #16876f;
+}
+
+.admin-product-status.inactive {
+  background: #f0f1f3;
+  color: #788292;
+}
+
+.admin-product-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.admin-product-actions button {
+  padding: 7px 10px;
+  border: 1px solid #dce4ed;
+  border-radius: 5px;
+  background: white;
+  color: #477bd0;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-product-actions button:hover {
+  background: #f0f5ff;
+}
+
+.admin-product-actions button.deactivate {
+  border-color: #f2d5d5;
+  color: #c03939;
+}
+
+.admin-product-actions button.deactivate:hover {
+  background: #fff0f0;
+}
+
+.admin-products-empty {
+  padding: 35px !important;
+  color: #8791a0 !important;
+  text-align: center;
+}
+
+.admin-product-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(9, 17, 29, 0.65);
+}
+
+.admin-product-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 27px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 20px 60px #0003;
+}
+
+.admin-product-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.admin-product-modal-heading h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 19px;
+}
+
+.admin-product-modal-heading p {
+  margin: 6px 0 0;
+  color: #8791a0;
+  font-size: 12px;
+}
+
+.admin-modal-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f4f7;
+  color: #536074;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.admin-product-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.admin-form-field {
+  min-width: 0;
+}
+
+.admin-form-field.full {
+  grid-column: 1 / -1;
+}
+
+.admin-form-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #536074;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-form-field input,
+.admin-form-field select,
+.admin-form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e1e6ed;
+  border-radius: 6px;
+  outline: none;
+  background: white;
+  color: #172033;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.admin-form-field textarea {
+  resize: vertical;
+}
+
+.admin-form-field input:focus,
+.admin-form-field select:focus,
+.admin-form-field textarea:focus {
+  border-color: #13a994;
+}
+
+.admin-form-field small {
+  display: block;
+  margin-top: 6px;
+  color: #8791a0;
+  font-size: 10px;
+}
+
+.admin-product-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+  .admin-products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-products-toolbar {
+    flex-direction: column;
+  }
+
+  .admin-product-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-field.full {
+    grid-column: auto;
+  }
+
+  .admin-product-modal {
+    padding: 20px;
+  }
+}
